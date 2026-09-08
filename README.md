@@ -7,7 +7,7 @@
 [![MetingJS](https://img.shields.io/badge/MetingJS-1.2.0-green.svg)](https://github.com/metowolf/MetingJS)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**为 Hexo 博客定制的毛玻璃拟态、贴边吸附与悬浮歌词 APlayer / Meting 音乐播放器插件**
+**为 Hexo 博客定制的透明液态玻璃、贴边吸附与悬浮歌词 APlayer / Meting 音乐播放器插件**
 
 [English Documentation](./README_EN.md) · [中文文档](./README.md)
 
@@ -34,8 +34,8 @@
 
 ## ✨ 功能特性
 
-1. **毛玻璃拟态风格（Frosted Glass）**：
-   - 采用多层高斯模糊与半透明自适应背景，搭配细腻微光边框与柔和阴影，与博客浅色/深色（Dark Mode）自然融合。
+1. **透明液态玻璃风格（Transparent Liquid Glass）**：
+   - 采用背景采样、半透明表面、细边框和克制阴影营造层次；不依赖第三方 UI 组件，并在不支持高级滤镜的浏览器中自动回退。
 2. **全局悬浮歌词胶囊 HUD**：
    - 歌词脱离播放器狭窄底栏，独立置于屏幕中央上方呈胶囊状展示，支持单句高光与双语歌词。
    - 歌词胶囊支持全屏幕鼠标/触屏 **2D 自由拖拽**。
@@ -44,8 +44,8 @@
    - **严格贴边吸附（8px）**：仅在播放器被完全推到紧贴屏幕边缘（<= 8px）或点击专属贴边按钮 `|←` 时，才折叠为半球 Mini-Orb，彻底杜绝远距离误吸附。
    - **边缘沿轴滑动**：吸附状态下可沿屏幕边缘上下滑动调节位置；向屏幕内侧拖拽即可顺滑展开。
    - **状态持久化记忆**：基于 `localStorage` 自动记录坐标与吸附状态，刷新页面与 PJAX 切页后自动精准恢复。
-4. **毫秒级本地缓存加载（Meting Fast-Cache v2）**：
-   - 自动在本地缓存歌单元数据（API 节点 Hash 绑定与存储配额保护），刷新页面或切页时实现 0 秒毫秒级瞬间渲染，杜绝长时间空白等待。
+4. **本地缓存加速（Meting Fast-Cache v2）**：
+   - 自动在本地缓存歌单元数据（API 节点 Hash 绑定与存储配额保护），刷新页面或切页时优先使用缓存初始化；缓存过期后仍会在后台请求最新数据。
 5. **移动端深度响应式适配**：
    - 播放器底栏高度优化为紧凑 56px，默认自动折叠歌单（`list_folded: true`），避免遮挡移动端阅读区域。
    - 消除歌词基线裁切，在小屏手机上垂直精准居中。
@@ -59,12 +59,12 @@
 
 ## 💻 环境支持与验证
 
-本插件已在以下主流生产环境中完成完整集成与兼容性验证：
+本插件按以下主流环境进行兼容性设计；具体主题、浏览器与插件组合仍建议在发布前实际验证：
 
 - **Hexo 版本**：Hexo `5.x` / `6.x` / `7.x` / `8.x`
 - **Node.js 版本**：Node.js `16.x` / `18.x` / `20.x` / `22.x`
 - **支持主题**：Butterfly（`4.x` / `5.x`）、Fluid、Anzhiyu、NexT 等主流现代主题
-- **特性支持**：PJAX 无刷新跳转、深浅色模式自适应切换、移动端触摸手势
+- **兼容性设计**：针对 PJAX 无刷新跳转、深浅色模式自适应切换、移动端触摸手势进行了处理；发布前仍建议在目标主题与浏览器中验证
 
 ---
 
@@ -128,7 +128,12 @@ aplayer:
     preload: metadata                           # 预加载策略: metadata / auto / none
     mutex: true                                 # 互斥播放: 同时只允许一个播放器发声
     list_folded: true                           # 默认折叠歌单列表（推荐 true，防止移动端遮挡）
+    docked: true                                # 默认启动时贴边收起
+    dock_side: left                             # 默认贴左侧，可选 left / right
+    lyrics: false                               # 默认关闭悬浮歌词胶囊，设为 true 开启
 ```
+
+> `docked` 和 `lyrics` 只控制初始状态。播放器一旦在浏览器中手动移动或展开，已保存的 `localStorage` 状态会优先恢复；如需重新应用默认值，请清除站点的播放器位置缓存。
 
 > ⚠️ **关于 Meting API 的说明**：
 > `https://api.injahow.cn/meting/` 仅为公共演示接口，公共接口可能会受到网络波动或服务变动影响。对于长期稳定使用的博客，**建议自行部署 Meting-API 服务**（基于 Vercel、Docker 或自建服务器），并将地址填入 `meting_api`。
@@ -191,7 +196,7 @@ New-Aplayer/
 │       └── playerMeting.es       # ★ {% meting %} 标签解析与 API 路由
 ├── scripts/                      # 构建与测试工具
 │   ├── build.js                  # Babel 编译脚本 (ES6 .es -> CommonJS .js)
-│   └── test.js                   # 自动化单元与集成测试套件
+│   └── test.js                   # 基础自动化测试套件
 ├── index.es                      # ★ 插件总入口文件 (Hexo 过滤器与全局播放器生成)
 ├── package.json                  # 项目依赖与编译脚本
 ├── README.md                     # 中文说明文档
@@ -219,7 +224,7 @@ New-Aplayer/
 
 | 定制诉求 | 涉及修改的文件 | 具体修改位置与说明 |
 | :--- | :--- | :--- |
-| **修改毛玻璃颜色/模糊度/透明度** | `assets/APlayer.glass.css` | 修改 `:root` 变量 `--aplayer-glass-bg`、`--aplayer-glass-blur`、`--aplayer-glass-border` 等。 |
+| **修改玻璃颜色/模糊度/透明度** | `assets/APlayer.glass.css` | 修改 `:root` 变量 `--aplayer-glass-bg`、`--aplayer-glass-filter`、`--aplayer-glass-fixed-filter`、`--aplayer-glass-border` 等。 |
 | **修改贴边半球的尺寸/圆角** | `assets/APlayer.glass.css` | 搜索 `.aplayer-docked-left` 与 `.aplayer-docked-right`，修改 `width: 50px`、`border-radius: 0 28px 28px 0`。 |
 | **调整吸附灵敏度阈值** | `assets/APlayer.dock.js` | 搜索 `snapThreshold = 8`，调整触发贴边的像素距离。 |
 | **修改贴边按钮图标** | `assets/APlayer.dock.js` | 搜索 `injectDockButton()` 函数，替换内部的 `btn.innerHTML` SVG 矢量图形。 |

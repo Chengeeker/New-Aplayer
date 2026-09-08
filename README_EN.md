@@ -7,7 +7,7 @@
 [![MetingJS](https://img.shields.io/badge/MetingJS-1.2.0-green.svg)](https://github.com/metowolf/MetingJS)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**A Frosted-Glass APlayer / Meting Plugin for Hexo with Draggable Edge Snapping & Lyrics HUD**
+**A Transparent Liquid-Glass APlayer / Meting Plugin for Hexo with Draggable Edge Snapping & Lyrics HUD**
 
 [English Documentation](./README_EN.md) · [中文文档](./README.md)
 
@@ -34,8 +34,8 @@
 
 ## ✨ Key Features
 
-1. **Frosted Glass Aesthetics**:
-   - Multi-layer Gaussian blur with semi-transparent adaptive backgrounds, subtle highlight borders, and soft fluid shadows that blend smoothly with both Light and Dark themes.
+1. **Transparent Liquid Glass Aesthetics**:
+   - Combines backdrop sampling, restrained translucency, fine borders, and quiet shadows to create depth without third-party UI components; unsupported filters gracefully fall back to a normal glass surface.
 2. **Screen-Centered Floating Lyrics Capsule HUD**:
    - Detached from the cramped bottom bar and rendered as a floating frosted pill at screen center with highlighted typography.
    - Fully supports **free 2D mouse and touch dragging** anywhere across the screen.
@@ -44,8 +44,8 @@
    - **Strict Edge Snapping (8px)**: Only collapses into the semi-circular Mini-Orb when physically pushed flush against the screen edge (<= 8px) or clicking the dedicated dock button `|←`, preventing accidental premature snapping from a distance.
    - **Edge Vertical Sliding**: Slide the docked Mini-Orb up and down freely along the edge; pull inward toward screen center to smoothly expand.
    - **State Persistence & Restoration**: Saves dock coordinates and state in `localStorage`, automatically restoring position upon initial load, refresh, and PJAX transitions.
-4. **Millisecond-Level Local Caching (Meting Fast-Cache v2)**:
-   - Automatically caches playlist metadata in `localStorage` with API key hashing and quota overflow protection, eliminating network latency and rendering the player instantly in 0 milliseconds upon page refreshes and navigation.
+4. **Local Cache Acceleration (Meting Fast-Cache v2)**:
+   - Automatically caches playlist metadata in `localStorage` with API key hashing and quota overflow protection, initializing from cached data first and refreshing it in the background after expiry.
 5. **Mobile Responsive Optimization**:
    - Bottom bar compacted to 56px height, with playlist folded by default (`list_folded: true`) to prevent covering mobile reading space.
    - Zero lyrics clipping with precise vertical centering on smartphone screens.
@@ -59,12 +59,12 @@
 
 ## 💻 Environment Support & Verification
 
-This plugin has been integrated and verified across modern production environments:
+This plugin targets the following modern environments; verify the exact theme, browser, and plugin combination before release:
 
 - **Hexo Version**: Hexo `5.x` / `6.x` / `7.x` / `8.x`
 - **Node.js Version**: Node.js `16.x` / `18.x` / `20.x` / `22.x`
 - **Theme Compatibility**: Butterfly (`4.x` / `5.x`), Fluid, Anzhiyu, NexT, and other modern Hexo themes
-- **Features Tested**: PJAX transitions, Light/Dark mode auto-switching, and Mobile touch dragging
+- **Compatibility Design**: Includes handling for PJAX transitions, Light/Dark mode switching, and mobile touch dragging; verify these in the target theme and browsers before release.
 
 ---
 
@@ -128,7 +128,12 @@ aplayer:
     preload: metadata                           # Preload: metadata / auto / none
     mutex: true                                 # Single audio playback mutex
     list_folded: true                           # Fold playlist by default (recommended for mobile)
+    docked: true                                # Start docked to the screen edge
+    dock_side: left                             # Default edge: left or right
+    lyrics: false                               # Hide floating lyrics by default; set true to enable
 ```
+
+> `docked` and `lyrics` control the initial state only. Once the player has been moved or expanded, the saved `localStorage` position takes priority. Clear the site's player-position storage if you need to reapply these defaults.
 
 > ⚠️ **Note on Meting API**:
 > `https://api.injahow.cn/meting/` is provided as a public demo endpoint. Public endpoints may be subject to network latency or rate limits. For production and long-term stability, **it is recommended to self-host a Meting-API instance** (via Docker, Vercel, or personal server) and configure its URL in `meting_api`.
@@ -189,7 +194,7 @@ New-Aplayer/
 │       └── playerMeting.es       # ★ {% meting %} tag parser & API routing
 ├── scripts/                      # Build and testing tools
 │   ├── build.js                  # Babel compiler (transpiles .es to .js)
-│   └── test.js                   # Automated unit and integration test suite
+│   └── test.js                   # Basic automated test suite
 ├── index.es                      # ★ Plugin entrypoint & global player markup generator
 ├── package.json                  # Dependencies & build scripts
 ├── README.md                     # Chinese documentation
@@ -217,7 +222,7 @@ New-Aplayer/
 
 | Customization Goal | Files to Edit | Instructions |
 | :--- | :--- | :--- |
-| **Glass Color / Blur / Transparency** | `assets/APlayer.glass.css` | Edit `:root` variables: `--aplayer-glass-bg`, `--aplayer-glass-blur`, `--aplayer-glass-border`. |
+| **Glass Color / Blur / Transparency** | `assets/APlayer.glass.css` | Edit `:root` variables: `--aplayer-glass-bg`, `--aplayer-glass-filter`, `--aplayer-glass-fixed-filter`, `--aplayer-glass-border`. |
 | **Mini-Orb Dimensions / Corner Radius** | `assets/APlayer.glass.css` | Find `.aplayer-docked-left` & `.aplayer-docked-right`, adjust `width: 50px` and `border-radius`. |
 | **Edge Snapping Threshold Distance** | `assets/APlayer.dock.js` | Find `snapThreshold = 8` and adjust pixel trigger range. |
 | **Custom Dock Icon** | `assets/APlayer.dock.js` | Find `injectDockButton()`, customize the SVG inner markup. |
