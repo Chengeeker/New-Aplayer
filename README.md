@@ -5,7 +5,7 @@
 [![Hexo](https://img.shields.io/badge/Hexo-5.0+-blue.svg)](https://hexo.io/)
 [![APlayer](https://img.shields.io/badge/APlayer-1.10.1-red.svg)](https://aplayer.js.org/)
 [![MetingJS](https://img.shields.io/badge/MetingJS-1.2.0-green.svg)](https://github.com/metowolf/MetingJS)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE)
 
 **为 Hexo 博客定制的透明液态玻璃、贴边吸附与悬浮歌词 APlayer / Meting 音乐播放器插件**
 
@@ -28,7 +28,7 @@
   - [修改指引：想改什么、改哪个文件](#修改指引想改什么改哪个文件)
   - [构建与本地测试流程](#构建与本地测试流程)
 - [❓ 常见问题与排查 (FAQ)](#-常见问题与排查-faq)
-- [📄 开源协议](#-开源协议)
+- [📄 许可协议](#-许可协议)
 
 ---
 
@@ -269,6 +269,6 @@ npx hexo server -p 4000
 
 ---
 
-## 📄 开源协议
+## 📄 许可协议
 
-本项目基于 [MIT License](LICENSE) 开源，欢迎提交 Issue 与 Pull Request！
+本项目采用 [MITNC-1.0 (LicenseRef-MITNC-1.0)](LICENSE) 协议（Source-available，MIT + NO CLAUDE），欢迎提交 Issue 与 Pull Request！

@@ -5,7 +5,7 @@
 [![Hexo](https://img.shields.io/badge/Hexo-5.0+-blue.svg)](https://hexo.io/)
 [![APlayer](https://img.shields.io/badge/APlayer-1.10.1-red.svg)](https://aplayer.js.org/)
 [![MetingJS](https://img.shields.io/badge/MetingJS-1.2.0-green.svg)](https://github.com/metowolf/MetingJS)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE)
 
 **A Transparent Liquid-Glass APlayer / Meting Plugin for Hexo with Draggable Edge Snapping & Lyrics HUD**
 
@@ -269,4 +269,4 @@ npx hexo server -p 4000
 
 ## 📄 License
 
-Open-sourced under the [MIT License](LICENSE).
+Licensed under [MITNC-1.0 (LicenseRef-MITNC-1.0)](LICENSE) — Source-available (MIT + NO CLAUDE).
